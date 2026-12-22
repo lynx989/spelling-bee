@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dyslexellent: the spelling game</title>
 <meta name="description" content="Hear it. Spell it. Beat your friends.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐝</text></svg>">
@@ -23,7 +23,7 @@ body{min-height:100vh;min-height:100dvh;background:var(--bg);transition:backgrou
   font:400 1.0625rem/1.5 "Bricolage Grotesque",system-ui,sans-serif;display:flex;flex-direction:column}
 
 #sky{z-index:-1}#party{z-index:9}
-header,main{width:100%;max-width:620px;margin:0 auto;padding:0 20px}
+header{width:100%;padding:0 20px}main{width:100%;max-width:620px;margin:0 auto;padding:0 20px}
 header{display:flex;align-items:center;gap:14px;padding-top:14px}
 #logo{font-size:1.35rem;font-weight:800;letter-spacing:-.03em;margin-right:auto}
 main{flex:1;padding-top:24px;padding-bottom:40px}
@@ -145,7 +145,29 @@ li .top{display:flex;justify-content:space-between;gap:16px;font-size:1.25rem}li
 li small{display:block;font-size:.95rem;color:var(--ink-soft)}li p{margin-top:4px}li em{font-style:normal;font-weight:800}
 .num{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
 .credit{display:inline-block;margin-top:6px;font-size:.9rem;color:var(--ink-soft)}details a{color:inherit}
-header{position:relative}#back,#vol{min-width:48px;display:grid;place-items:center}#back{margin:0 -4px 0 -12px}#vol{margin-right:-10px}#back[hidden]{display:none}
+#title{position:relative;z-index:2;font-size:13vw;line-height:1;letter-spacing:-.045em;width:max-content;margin:14px 0 8px;padding-bottom:.45em}
+#title .line{display:block;white-space:nowrap;animation:none}#title .line>span{display:inline-block;animation:drop .5s var(--spring) both;animation-delay:calc(var(--k)*45ms)}
+.loose{position:relative}.loose i{display:inline-block;font-style:normal;transform-origin:12% 92%;animation:slip 7s linear 1.2s infinite}
+#menuBee{position:absolute!important;left:50%;top:100%;width:.74em!important;margin:-.14em 0 0 -.37em;animation:rescue 7s linear 1.2s infinite both!important}
+@keyframes slip{0%,14%{transform:none}17%{transform:rotate(7deg)}20%{transform:rotate(3deg)}24%{transform:rotate(16deg)}27%{transform:rotate(11deg);animation-timing-function:ease-in}
+ 36%{transform:translateY(.4em) rotate(34deg)}38%{transform:translateY(.35em) rotate(27deg)}40%,53%{transform:translateY(.4em) rotate(31deg);animation-timing-function:ease-in-out}
+ 60%{transform:translateY(.24em) rotate(20deg)}63%{transform:translateY(.28em) rotate(24deg)}72%{transform:translateY(-.05em) rotate(-5deg)}75%{transform:translateY(.02em) rotate(3deg)}78%,100%{transform:none}}
+@keyframes rescue{0%,30%{transform:translate(-2.9em,.1em);animation-timing-function:ease-in-out}44%{transform:translate(-.5em,.2em)}53%{transform:translate(0,.3em) rotate(-12deg)}60%{transform:translate(0,.15em) rotate(-16deg)}63%{transform:translate(0,.19em) rotate(-10deg)}
+ 72%{transform:translate(0,-.1em) rotate(-18deg)}76%{transform:translate(0,.06em);animation-timing-function:ease-in-out}84%{transform:translate(-.6em,.16em) rotate(8deg)}100%{transform:translate(-2.9em,.1em)}}
+.kb main{padding-top:4px}.kb header{padding-top:2px}.kb #trail,.kb #play~*{display:none}.kb #meters{margin-top:4px;gap:3px}.kb #play{padding-top:4px}
+.kb #speakBox{width:74px;height:82px}.kb #speak svg{width:34px}.kb #type{margin-top:6px;min-height:52px}.kb #clock{margin-top:8px}.kb #play .row{margin-top:10px;gap:8px;flex-wrap:nowrap}
+.kb #play .row button{min-height:44px;padding:0 12px;font-size:.95rem;white-space:nowrap}.kb #meaning{margin-top:8px}.kb p.foe{margin-top:4px}
+.kb #ring{transform:scale(.62);transform-origin:50% 0;margin-bottom:-101px}.kb #ringNote{font-size:1rem;min-height:0}.kb #play .roast{font-size:.95rem;padding:5px 10px;margin-top:3px}
+#dayLabel{white-space:nowrap}.kb:has(#ring:not([hidden])) header{display:none}.kb #ringNote{line-height:1.2}.kb #ring{margin-top:-6px}.kb #tiles .ph{font-size:1.1rem}
+@media (max-width:350px){.kb #play .row button{padding:0 8px;font-size:.85rem}.kb #play .row{gap:5px}#dayLabel{display:none}}
+@media (max-width:400px){.seat{max-width:84px;padding:5px 8px}#play .row .quiet{padding:0 13px}#bets{gap:8px}#bets b{font-size:1.2rem}.rank{gap:8px}}
+@media (hover:none){.card:hover{transform:none}}
+button,input,label{touch-action:manipulation}button{-webkit-tap-highlight-color:transparent}
+.roast{position:relative;width:fit-content;max-width:min(100%,34ch);margin:12px 0 20px;padding:11px 16px;border-radius:14px;background:#fff;border:2.5px solid var(--ink);font-weight:800;font-size:1.2rem;line-height:1.25;transform:rotate(-1.5deg);overflow-wrap:anywhere;text-wrap:balance}
+.roast[hidden]{display:none}.burn{animation:burn .55s var(--spring) .25s both}#play .roast,#end .roast{margin-left:auto;margin-right:auto;text-align:center}#play .roast{margin-top:6px;margin-bottom:0;font-size:1.05rem;padding:8px 13px}#end .roast{margin-top:16px}
+#volBox .tick{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;cursor:pointer}.tick input{width:22px;height:22px;accent-color:var(--ink)}
+@keyframes burn{0%{opacity:0;transform:scale(1.9) rotate(9deg)}60%{opacity:1;transform:scale(.95) rotate(-4deg)}100%{transform:rotate(-1.5deg)}}
+header{position:relative}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}#back,#vol{min-width:48px;display:grid;place-items:center}#back{margin:0 -4px 0 -12px}#vol{margin-right:-10px}#back[hidden]{display:none}
 #volBox{position:absolute;right:20px;top:100%;z-index:8;width:min(290px,calc(100vw - 40px));background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:6px 18px 18px;box-shadow:0 5px 0 var(--ink);animation:rise .2s ease-out}
 #volBox label{margin:14px 0 0}input[type=range]{display:block;width:100%;height:32px;accent-color:var(--ink);cursor:pointer}
 #ring{position:relative;height:272px;margin:0 auto 4px}#play:has(#ring:not([hidden])){padding-top:6px}
@@ -202,7 +224,7 @@ table{border-collapse:collapse;width:100%;max-width:420px;font-variant-numeric:t
 <canvas id="sky" ></canvas><canvas id="party" ></canvas>
 <header><button id="back" aria-label="Back" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button id="logo" aria-label="Dyslexellent, back to menu">Dyslexellent</button><span id="dayLabel"></span>
   <button id="vol" aria-label="Volume" aria-expanded="false"></button>
-  <div id="volBox" hidden><label>Music<input type="range" min="0" max="100" data-v="music"></label><label>Sound effects<input type="range" min="0" max="100" data-v="fx"></label><label>Voice<input type="range" min="0" max="100" data-v="voice"></label></div></header>
+  <div id="volBox" hidden><label>Music<input type="range" min="0" max="100" data-v="music"></label><label>Sound effects<input type="range" min="0" max="100" data-v="fx"></label><label>Voice<input type="range" min="0" max="100" data-v="voice"></label><label class="tick"><input type="checkbox" id="roastOn"> Roast me</label></div></header>
 <main>
   <div id="trail" aria-hidden="true">
     <div id="bee"><svg viewBox="0 0 60 48"><g id="beeArt">
@@ -217,7 +239,7 @@ table{border-collapse:collapse;width:100%;max-width:420px;font-variant-numeric:t
   <div id="meters" hidden></div>
 
   <section id="menu">
-    <div class="title"><h1><span>Hear</span> <span style="animation-delay:.1s">it.</span><br><span style="animation-delay:.25s">Spell</span> <span style="animation-delay:.35s">it.</span></h1><div id="menuBee" aria-hidden="true"></div></div>
+    <h1 id="title" aria-label="Dyslexellent"><span class="line" aria-hidden="true"><span style="--k:0">D</span><span style="--k:1">Y</span><span style="--k:2">S</span><span style="--k:3">L</span><span style="--k:4">E</span><span style="--k:5">X</span><span style="--k:6">E</span><span style="--k:7">L</span><span style="--k:8">L</span><span style="--k:9">E</span><span style="--k:10">N</span><span class="loose" style="--k:11"><i>T</i><span id="menuBee"></span></span></span></h1>
     <button class="card" id="goDuel" style="--c:#ff9ec2;--i:0"><b>1v1</b><span>10 words, live, against a friend</span></button>
     <button class="card" id="goBet" style="--c:#ffa24d;--i:1"><b>Betting room</b><span>2 to 8 friends. Bet on yourself before every word</span></button>
     <button class="card" id="goBomb" style="--c:#c5f03a;--i:2"><b>Hot potato</b><span>2 to 8 friends. Spell to pass it before it blows</span></button>
@@ -276,6 +298,7 @@ table{border-collapse:collapse;width:100%;max-width:420px;font-variant-numeric:t
       <div id="seats"></div>
     </div>
     <p id="ringNote" role="status" hidden></p>
+    <p id="ringRoast" class="roast" hidden></p>
     <div id="speakBox"><i></i><i></i><i></i>
       <button id="speak" aria-label="Hear the word again">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
@@ -298,6 +321,7 @@ table{border-collapse:collapse;width:100%;max-width:420px;font-variant-numeric:t
 
   <section id="reveal" hidden>
     <p id="verdict" aria-live="polite"></p>
+    <p id="roast" class="roast" hidden></p>
     <div id="answer"></div>
     <p id="key"></p>
     <div id="board" hidden></div>
@@ -314,6 +338,7 @@ table{border-collapse:collapse;width:100%;max-width:420px;font-variant-numeric:t
       <div><span id="total">0</span><small>out of 1000</small></div></div>
     <div id="race" hidden></div>
     <p id="rank" aria-live="polite"></p>
+    <p id="endRoast" class="roast" hidden></p>
     <div class="row"><button class="big" id="share">Share score</button><button class="quiet" id="again2">Rematch</button><button class="quiet" id="home2">Menu</button></div>
     <p id="stats"></p>
     <ol id="list"></ol>
@@ -658,6 +683,51 @@ function countUp(el, to, ms, from = 0){
   (function step(t){ const x = Math.min(1, Math.max(0, (t - t0) / ms)); el.textContent = Math.round(from + (to - from) * (1 - (1 - x) ** 3)); if (x < 1) requestAnimationFrame(step); })(t0);
 }
 
+/* ---------- ROASTS ----------
+   What the game says when someone messes up. Add your own lines freely.
+   {g} = what they typed, {w} = the real word, {n} = their name */
+const ROASTS = {
+  slip: [                       // one mistake
+    "One letter. ONE. And you fumbled it.", "So close. Like your driving test.", "You tripped over nothing.", "You had it, then your brain left the chat.",
+    "Almost right. The story of your life.", "Autocorrect would've saved you. I won't.", "{g}? Is that the Temu version?", "One letter away from respect.",
+    "You panicked. We all saw it.", "That's worse than getting it completely wrong, honestly."
+  ],
+  bad: [                        // a few mistakes
+    "Wow, you're bad at this.", "{g}? Did you type that with your elbows?", "Your English teacher just felt a chill and doesn't know why.", "Your keyboard wants a divorce.",
+    "The bee asked me to tell you it's embarrassed for you.", "That word did nothing to you.", "{g} sounds like a skin cream.", "You went to school. On purpose. For YEARS.",
+    "That's not a typo, that's a lifestyle.", "I'd say sound it out, but I think you did.", "Whoever taught you to read owes everyone an apology.", "You're why shampoo has instructions.",
+    "Your parents describe you as \"kind\", don't they.", "Is English your first language or your first enemy?", "Group projects see you coming and hide.", "I've seen better spelling on a toilet wall.",
+    "You'd get voted off a show with no voting.", "Imagine being THAT confident and THAT wrong.", "{g}. Say it out loud. Hear how stupid that is.", "Your tuition fees were a donation.",
+    "Your ancestors survived plagues and wars for THIS.", "Your cousin would've got that. The doctor one.", "Your mum still tells people you're smart. She's lying for you.", "I'd explain it, but I don't have crayons.", "Your future kids are going to correct your texts.", "Your teachers didn't retire. They fled.", "You weren't the favourite child, were you.", "Your ex was right.", "You peaked at finger painting.", "Every person who believed in you was wrong.", "Your siblings are the backup plan that worked.", "The alphabet has 26 letters and you've wronged all of them.", "Your mum's proud of you. She's also never seen you spell."
+  ],
+  awful: [                      // not even close
+    "What is {g}. WHAT IS IT.", "That's not a word, that's a Wi-Fi password.", "A cat walked across a keyboard once and got closer.", "I said {w} and you heard {g}. Incredible.",
+    "Scientists will study {g} for decades.", "Your family group chat just removed you.", "Even the potato is smarter than you.", "I'm not mad. I'm telling everyone.",
+    "Did you fall asleep on the keyboard?", "Someone take their phone away.", "You just invented a new country.", "I need a minute. That was disgusting.",
+    "You were raised by a printer.", "That's what it sounds like inside your head?", "Close the tab. Close the laptop. Close the door on your way out.",
+    "Natural selection is taking notes.", "You have a phone, the internet and a brain. You used none of them.", "God was multitasking when he made you.", "A tree works all day to make you oxygen. Go apologise to it.", "Evolution looked at you and hit undo.", "Your brain has 40 tabs open and they've all crashed.", "You'd lose an argument with a mirror.", "Even your imaginary friends left.", "You're living proof that school is optional.", "Your friends only invite you so they don't come last.", "They should put you on the box as a warning."
+  ],
+  none: [                       // no answer
+    "Nothing? You gave me NOTHING?", "Silence. Bold strategy.", "Time ran out, just like your potential.", "Hello? Is anyone in there?", "I've had better conversations with a toaster.",
+    "Blank. Like the look on your face.", "All that time and you typed air.", "You froze like it was a job interview."
+  ],
+  boom: [                       // holding the potato when it blows
+    "{n} got cooked by a vegetable.", "{n} is now chips.", "Somebody call {n}'s mum.", "{n} had ONE job.", "Mashed. Absolutely mashed.", "{n} lost a fight with a side dish.", "Smells like burnt {n}."
+  ],
+  lost: [                       // end of the game
+    "Go touch a dictionary.", "You came, you saw, you misspelled.", "Tell nobody about this.", "The bee is packing its bags.", "Uninstall yourself.", "Participation trophy's in the bin outside.", "We don't need to talk about it. But we will."
+  ]
+};
+const decks = {};
+function roast(type, v = {}, pick){        // goes through every line before repeating one
+  if (!volume.roast) return "";
+  const all = ROASTS[type]; let i = pick;
+  if (i == null){ if (!decks[type] || !decks[type].length) decks[type] = all.map((_, k) => k).sort(() => Math.random() - .5); i = decks[type].pop(); }
+  return all[i % all.length].replace(/\{(\w)\}/g, (_, k) => v[k] || "that").replace(/^./, c => c.toUpperCase());
+}
+const roastType = (g, close, slips) => !g ? "none" : slips === 1 ? "slip" : close < .5 ? "awful" : "bad";
+function burn(id, text){ $(id).textContent = text; $(id).hidden = !text; if (text) replay($(id), "burn"); }
+
 /* ---------- MARKING ----------
    Lines your guess up against the real word, finds the cheapest set of
    mistakes that explains the difference, and says which letters were wrong. */
@@ -703,7 +773,7 @@ function points(close, secondsLeft, hinted){
    Commons (listed at the bottom of this file). If one can't load, or you add a
    word she hasn't recorded, the browser reads it out instead. */
 let ac;
-const volume = Object.assign({ music: 50, fx: 80, voice: 100 }, store.get("volume", {}));
+const volume = Object.assign({ music: 50, fx: 80, voice: 100, roast: true }, store.get("volume", {}));
 const player = new Audio(), synth = window.speechSynthesis, loaded = new Map();
 player.preservesPitch = true;
 let sayId = 0, utter, node, how = "";
@@ -815,13 +885,67 @@ for (const c of [sky, party]) Object.assign(c.canvas.style, { position: "fixed",
 function size(){
   vw = innerWidth; vh = innerHeight; const d = Math.min(2, devicePixelRatio || 1);
   for (const c of [sky, party]){ c.canvas.width = vw * d; c.canvas.height = vh * d; c.setTransform(d, 0, 0, d, 0, 0); }
-  drift = Array.from({ length: Math.round(vw / 90) + 5 }, () => ({ x: Math.random() * vw, y: Math.random() * vh, r: 14 + Math.random() * 46, v: 6 + Math.random() * 12, a: Math.random() * 6, s: (Math.random() - .5) * .3 }));
-  paintSky(0);
+  drift = Array.from({ length: Math.round(vw / 90) + (vw < 720 ? 10 : 5) }, () => ({ x: Math.random() * vw, y: Math.random() * vh, r: 14 + Math.random() * 46, v: 6 + Math.random() * 12, a: Math.random() * 6, s: (Math.random() - .5) * .3 }));
+  buildHive(); paintSky(0);
 }
 function hexagon(c, x, y, r, a){ c.beginPath(); for (let i = 0; i < 6; i++) c.lineTo(x + r * Math.cos(a + i * Math.PI / 3), y + r * Math.sin(a + i * Math.PI / 3)); c.closePath(); }
+/* Honeycomb down both sides of the screen, with letters in some of the cells.
+   Cells swell when the mouse gets close, and a few bees potter about. */
+let hive = [], bees = [], mouse = { x: -999, y: -999 }, clock = 0;
+const HIVE_COLOURS = ["#ff9ec2", "#ffa24d", "#c5f03a", "#7fe3cf", "#8fcbff", "#cbb3ff"];
+function buildHive(){
+  hive = []; bees = [];
+  const side = (vw - 620) / 2 - 34; if (side < 50) return;         // no room on phones
+  const R = side < 160 ? 34 : 46, dx = R * Math.sqrt(3), dy = R * 1.5, t = $("title"), box = $("menu").hidden ? null : t.getBoundingClientRect();
+  for (let row = -1; row * dy < vh + R; row++) for (let col = -1; col * dx < side; col++) for (const left of [true, false]){
+    const off = col * dx + (row % 2 ? dx / 2 : 0), x = left ? off : vw - off, y = row * dy + 10;
+    if (off + dx / 2 > side) continue;
+    if (box && y - R < box.bottom - 10 && x + dx / 2 > box.left - 8 && x - dx / 2 < box.right + 8) continue;
+    if (!left && y - R < 62 && x > vw - 250) continue;                 // keep clear of the volume button
+    if (left && y - R < 62 && x < 290) continue;                   // and the back button and name
+    if (Math.random() > 1.12 - .75 * off / side) continue;         // thins out towards the middle
+    const k = Math.random();
+    hive.push({ x, y, r: R - 3, p: Math.random() * 6.3, grow: 0, born: (left ? off : off) / side * .5 + Math.random() * .3,
+      fill: k < .2 ? HIVE_COLOURS[Math.floor(Math.random() * 6)] : k < .42 ? "rgba(255,255,255,.5)" : k < .6 ? "rgba(31,28,14,.9)" : k < .8 ? "rgba(31,28,14,.1)" : "",
+      dark: k >= .42 && k < .6, ch: Math.random() < .5 ? "DYSLEXELLENT"[Math.floor(Math.random() * 12)] : "", tilt: Math.random() < .3 ? (Math.random() - .5) * 1.2 : 0, next: 3 + Math.random() * 14 });
+  }
+  if (side > 110) for (let i = 0; i < 4; i++) bees.push({ side: i % 2, x: 0, y: 0, p: Math.random() * 9, w: side, s: .5 + Math.random() * .4, at: (i + .5) / 4 });
+  hiveBorn = clock;
+}
+let hiveBorn = 0;
+function drawBee(c, x, y, size, flip, t){
+  c.save(); c.translate(x, y); c.scale(flip ? -size : size, size); c.rotate(Math.sin(t * 3) * .12); c.lineWidth = 2.2; c.strokeStyle = "#1f1c0e";
+  const flap = .7 + .3 * Math.sin(t * 60); c.fillStyle = "rgba(255,255,255,.95)";
+  for (const [wx, a] of [[-3, -.25], [7, .2]]){ c.beginPath(); c.ellipse(wx, -17 * flap, 7, 11 * flap, a, 0, 7); c.fill(); c.stroke(); }
+  c.beginPath(); c.moveTo(-21, -1); c.lineTo(-28, 1); c.lineTo(-21, 4); c.fillStyle = "#1f1c0e"; c.fill();
+  c.beginPath(); c.ellipse(0, 0, 22, 14, 0, 0, 7); c.fillStyle = "#ffc21a"; c.fill(); c.save(); c.clip(); c.fillStyle = "#1f1c0e"; c.fillRect(-14, -20, 7, 40); c.fillRect(-1, -20, 7, 40); c.restore(); c.stroke();
+  c.beginPath(); c.arc(14, -3, 2.6, 0, 7); c.fill(); c.beginPath(); c.arc(15, 2, 3.5, .3, 2.6); c.moveTo(14, -13); c.quadraticCurveTo(17, -20, 23, -20); c.stroke(); c.restore();
+}
+function paintHive(dt){
+  clock += dt; sky.textAlign = "center"; sky.textBaseline = "middle";
+  for (const h of hive){
+    const age = calm ? 1 : Math.min(1, Math.max(0, (clock - hiveBorn - h.born) / .35)); if (!age) continue;
+    const near = Math.max(0, 1 - Math.hypot(mouse.x - h.x, mouse.y - h.y) / 130); h.grow += (near - h.grow) * Math.min(1, dt * 10);
+    const pop = age < 1 ? 1 + .25 * Math.sin(age * Math.PI) : 1, r = h.r * age * pop * (1 + .025 * Math.sin(clock * 1.4 + h.p) + .16 * h.grow);
+    hexagon(sky, h.x, h.y, r, Math.PI / 6);
+    if (h.fill){ sky.fillStyle = h.fill; sky.fill(); }
+    sky.lineWidth = 3; sky.strokeStyle = h.fill && h.fill[0] === "#" ? "#1f1c0e" : "rgba(31,28,14,.28)"; if (!h.dark) sky.stroke();
+    if (h.ch){
+      h.next -= dt; if (h.next < 0){ h.next = 6 + Math.random() * 14; h.ch = "DYSLEXELLENT"[Math.floor(Math.random() * 12)]; h.turn = 1; }
+      h.turn = Math.max(0, (h.turn || 0) - dt * 2.2);
+      sky.save(); sky.translate(h.x, h.y); sky.rotate(h.tilt + h.turn * 6.28 + h.grow * .3 * Math.sin(clock * 14)); sky.font = `800 ${r * .95}px "Bricolage Grotesque",system-ui,sans-serif`; sky.fillStyle = h.dark ? "#ffd83d" : "#1f1c0e"; sky.fillText(h.ch, 0, r * .06); sky.restore();
+    }
+  }
+  for (const b of bees){
+    const t = clock * b.s + b.p, px = b.x; const off = b.w * (.5 + .38 * Math.sin(t * .7)); b.x = b.side ? vw - off : off; b.y = vh * b.at + 70 * Math.sin(t * .9 + b.p) + 8 * Math.sin(t * 5);
+    b.dir = b.x - px > 0 ? 0 : 1; if (clock - hiveBorn > 1 || calm) drawBee(sky, b.x, b.y, 1.05, b.dir, clock + b.p);
+  }
+}
+addEventListener("pointermove", e => { if (e.pointerType === "mouse") mouse = { x: e.clientX, y: e.clientY }; });
 function paintSky(dt){
   sky.clearRect(0, 0, vw, vh); sky.strokeStyle = "rgba(31,28,14,.09)"; sky.lineWidth = 3;
   for (const h of drift){ h.y -= h.v * dt; h.a += h.s * dt; if (h.y < -h.r){ h.y = vh + h.r; h.x = Math.random() * vw; } hexagon(sky, h.x, h.y, h.r, h.a); sky.stroke(); }
+  paintHive(dt);
 }
 let before = 0;
 function frame(t){
@@ -859,7 +983,7 @@ function show(id){
   $("trail").hidden = !inGame || game.mode === "bomb"; $("meters").hidden = !!gang || !(id === "play" || id === "reveal" || (id === "end" && game.mode === "vs"));
   $("dayLabel").textContent = !inGame ? "" : { practice: "Practice", vs: "1v1", bet: "Betting", bomb: "Hot potato" }[game.mode];
   if (inGame) requestAnimationFrame(moveBee);
-  $("back").hidden = id === "menu"; $("volBox").hidden = true; mixMusic();
+  $("back").hidden = id === "menu"; $("logo").style.visibility = id === "menu" ? "hidden" : ""; $("volBox").hidden = true; mixMusic();
 }
 function drawComb(fresh){
   $("comb").className = "";
@@ -899,7 +1023,15 @@ function begin(mode){
   newGame(mode); drawMeters();
   game.results.length >= count() ? finish() : ask();
 }
-function menu(){ leaveRoom(); newGame("practice"); hush(); paint(HOME); show("menu"); }
+function fitTitle(){                      // one line, as wide as the screen allows
+  const t = $("title"); if ($("menu").hidden) return;
+  const box = $("menu").clientWidth, want = Math.min(innerWidth - 40, 940);
+  t.style.fontSize = "100px"; t.style.fontSize = 100 * want / t.querySelector(".line").offsetWidth + "px";
+  t.style.marginLeft = (box - want) / 2 + "px";
+  t.style.marginTop = innerWidth - want > 150 ? "-52px" : "-16px";          // tuck it up beside the volume button if there's room
+  buildHive();
+}
+function menu(){ leaveRoom(); newGame("practice"); hush(); paint(HOME); show("menu"); fitTitle(); }
 function hush(){ sayId++; player.pause(); if (node){ node.onended = null; try { node.stop(); } catch {} node = null; } if (synth) synth.cancel(); $("speakBox").classList.remove("talking"); talking = false; mixMusic(); }
 
 function drawTiles(){
@@ -922,7 +1054,7 @@ function ask(){
   drawPlayFor(false); $("sendWord").disabled = false; live = true; paint(COLOURS[game.results.length % COLOURS.length]); show("play"); drawComb();
   $("guess").value = typed = ""; lastSec = Math.ceil(game.secs); $("clock").className = "";
   $("hint").disabled = game.hinted; $("hint").hidden = game.mode === "bet"; $("meaning").textContent = game.hinted || game.mode === "bet" ? current().d : "";
-  $("guess").focus({ preventScroll: true }); drawTiles(); foeStatus(); gangStatus();
+  $("guess").focus({ preventScroll: true }); drawTiles(); foeStatus(); gangStatus(); keyboard();
   const n = game.results.length, g = game;
   say(current().w, false, () => {
     if (game !== g || game.results.length !== n || !live || game.startedAt) return;
@@ -953,6 +1085,7 @@ function submit(timeUp){
   if (!won) tell({ t: "res", i: game.results.length - 1, r: res });
 
   $("verdict").textContent = !g ? "Time's up!" : k === "ok" ? "Perfect!" : `${pct}% there, ${m.slips} slip${m.slips > 1 ? "s" : ""}`;
+  burn("roast", k === "ok" ? "" : roast(roastType(g, m.close, m.slips), { g, w }));
   const tiles = g ? m.tiles : [...w].map(c => [c, ""]);
   $("answer").style.setProperty("--fs", w.length > 13 ? "1.45rem" : w.length > 9 ? "1.75rem" : "2.2rem");
   $("answer").setAttribute("role", "img"); $("answer").setAttribute("aria-label", "Correct spelling: " + w);
@@ -1005,7 +1138,7 @@ async function finish(){
   $("share").hidden = game.mode === "practice"; $("share").textContent = "Share score";
   $("again2").hidden = false; $("again2").disabled = vs && !foe.here; $("again2").textContent = vs ? foe.here ? "Rematch" : foe.name + " left" : "Practice again";
   listWords(vs);
-  $("race").hidden = true; $("gauge").hidden = vs; $("rank").textContent = "Adding it up…";
+  $("race").hidden = $("endRoast").hidden = true; $("gauge").hidden = vs; $("rank").textContent = "Adding it up…";
   drawMeters(); show("end"); drawComb();
   scrollTo(0, 0);
 
@@ -1032,6 +1165,7 @@ async function finish(){
   const good = vs ? t >= them : t >= max() * .43;
   $("rank").textContent = vs ? t > them ? `You win by ${t - them}!` : t < them ? `${foe.name} wins by ${them - t}.` : "It's a draw!" : RANKS.filter(r => t / max() >= r[0]).pop()[1];
   replay($("rank"), "land"); $("comb").className = "wave";
+  if (!good) burn("endRoast", roast("lost"));
   good ? fx.ok() : fx.no(); if (good) confetti(vs || t >= max() * .64 ? 180 : 80);
 }
 function extras(li, x){                  // meaning, origin and credit under a word
@@ -1439,7 +1573,7 @@ async function gangOver(){
   gang.phase = "over"; live = false; clearInterval(ticker); clearInterval(autoNext); hush(); paint(HOME);
   const mine = ++run, n = Math.max(0, ...gang.players.map(p => p.results.length));
   game.words = game.words.slice(0, Math.max(1, n)); while (game.results.length < game.words.length) game.results.push({ g: "", k: "no", p: 0 });
-  $("gauge").hidden = true; $("race").hidden = false; $("rank").textContent = "Counting the money…";
+  $("gauge").hidden = true; $("race").hidden = false; $("rank").textContent = "Counting the money…"; $("endRoast").hidden = true;
   $("share").hidden = false; $("share").textContent = "Share score"; againLabel();
   listWords(false); show("end"); drawComb(); scrollTo(0, 0);
   const top = Math.max(50, ...gang.players.map(p => { let s = 0; return Math.max(...p.results.map(r => s += r.p), 0); }));
@@ -1461,7 +1595,7 @@ async function gangOver(){
   gang.players.forEach(p => put(p, p.score)); slide($("race"), order(n));
   const best = Math.max(...gang.players.map(p => p.score)), won = gang.players.filter(p => p.score === best), me = won.some(p => p.id === conn.me);
   $("rank").textContent = won.length > 1 ? `It's a tie: ${won.map(p => p.name).join(" and ")}` : me ? "You win!" : `${won[0].name} wins!`;
-  replay($("rank"), "land"); $("comb").className = "wave"; me ? fx.ok() : fx.close(); confetti(me ? 200 : 60);
+  replay($("rank"), "land"); $("comb").className = "wave"; burn("endRoast", me ? "" : roast("lost")); me ? fx.ok() : fx.close(); confetti(me ? 200 : 60);
 }
 function againLabel(){
   const n = here().length; $("again2").hidden = false; $("again2").disabled = !gang.host || n < 2;
@@ -1518,12 +1652,13 @@ function bombGone(id){
 function bombHear(m){
   if (!inBomb()) return;
   if (m.t === "typing" && m.n === gang.n && gang.holder !== conn.me){ gang.typing = String(m.g || "").slice(0, 30); drawTiles(); }
-  if (m.t === "fuse" && seat(m.id)){ gang.phase = "hold"; gang.lit = Date.now(); $("ringNote").textContent = `${nameOf(m.id)} the potato!`; holdPotato(m.n, m.id); tickPotato(run); }
+  if (m.t === "fuse" && seat(m.id)){ gang.phase = "hold"; gang.lit = Date.now(); burn("ringRoast", ""); $("ringNote").textContent = `${nameOf(m.id)} the potato!`; holdPotato(m.n, m.id); tickPotato(run); }
   if (m.t === "turn" && seat(m.id)){
     if (m.by && seat(m.by)){
       const w = wordAt(gang.n), p = seat(m.by), mine = m.by === conn.me; gang.past.push({ x: w, by: p.name, g: String(m.g || ""), ok: !!m.ok });
       $("ringNote").textContent = m.ok ? `${mine ? "You" : p.name} spelled ${w.w}!` : `${mine ? "You" : p.name} typed ${m.g}. It was ${w.w}.`;
       if (m.ok){ p.spelled++; fx.ok(); } else { fx.no(); replay($("potato"), "angry"); }
+      const mk = mark(String(m.g || ""), w.w); burn("ringRoast", m.ok ? "" : roast(roastType(m.g, mk.close, mk.slips), { g: m.g, w: w.w }, m.n * 7 + String(m.g).length));
     }
     holdPotato(m.n, m.id);
   }
@@ -1532,6 +1667,7 @@ function bombHear(m){
     live = false; hush(); drawSeats(); drawTiles();
     $("ringNote").textContent = `BOOM! ${m.id === conn.me ? "You" : p.name} had the potato${p.lives ? ", one life left." : m.id === conn.me ? ". You're out." : ". Out!"}`;
     $("meaning").textContent = `The word was ${wordAt(gang.n).w}.`;
+    burn("ringRoast", roast("boom", { n: p.name }, gang.n * 3 + p.name.length));
     replay($("ring"), "boom"); splat(); beep(70, 0, .7, "sawtooth", .3); beep(48, .05, .9, "square", .25); if (navigator.vibrate) navigator.vibrate([200, 60, 200]);
   }
 }
@@ -1543,6 +1679,7 @@ function bombStart(){
 }
 function drawPlayFor(bomb){
   $("ring").hidden = $("ringNote").hidden = $("repeat").hidden = !bomb; $("speakBox").hidden = $("clock").hidden = bomb;
+  if (!bomb) $("ringRoast").hidden = true;
   if (bomb) $("hint").hidden = $("foePlay").hidden = true;
 }
 function holdPotato(n, id){
@@ -1590,7 +1727,7 @@ function bombOver(){
     const li = cell("li"), t = cell("div", "top"); li.style.setProperty("--i", Math.min(i, 8)); t.append(cell("b", "", x.w), cell("span", "", ok ? `${by} got it` : `${by} missed`)); li.append(t);
     if (!ok) li.append(cell("small", "", `Typed ${g}`)); extras(li, x); return li;
   }));
-  show("end"); scrollTo(0, 0); replay($("rank"), "land"); me ? fx.ok() : fx.close(); confetti(me ? 200 : 60);
+  show("end"); scrollTo(0, 0); replay($("rank"), "land"); burn("endRoast", me ? "" : roast("lost")); me ? fx.ok() : fx.close(); confetti(me ? 200 : 60);
 }
 
 /* What each kind of room is called and how it's explained */
@@ -1675,11 +1812,12 @@ const mayLeave = () => !(conn && ["vs", "bet", "bomb"].includes(game.mode) && $(
 $("logo").onclick = () => mayLeave() && menu();
 $("back").onclick = () => { if (!$("lobby").hidden) return openDuel(); if (mayLeave()) menu(); };
 $("vol").onclick = () => { $("volBox").hidden = !$("volBox").hidden; $("vol").setAttribute("aria-expanded", !$("volBox").hidden); };
-for (const e of document.querySelectorAll("#volBox input")){
+for (const e of document.querySelectorAll("#volBox input[type=range]")){
   e.value = volume[e.dataset.v];
   e.oninput = () => { volume[e.dataset.v] = +e.value; store.set("volume", volume); drawVolume(); mixMusic(); };
   e.onchange = () => { if (e.dataset.v === "fx") fx.ok(); };
 }
+$("roastOn").checked = volume.roast; $("roastOn").onchange = () => { volume.roast = $("roastOn").checked; store.set("volume", volume); if (volume.roast) fx.no(); };
 addEventListener("pointerdown", e => { if (!e.target.closest("#vol,#volBox")) $("volBox").hidden = true; });
 for (const t of ["pointerup", "keydown"]) addEventListener(t, startMusic);
 document.addEventListener("visibilitychange", mixMusic);
@@ -1714,7 +1852,20 @@ $("again2").onclick = () => {
   game.again = true; tell({ t: "again" }); $("again2").disabled = true; $("again2").textContent = "Waiting for " + foe.name;
   if (foe.again && hosting) deal();
 };
-addEventListener("resize", () => { size(); moveBee(); });
+addEventListener("resize", () => { size(); moveBee(); fitTitle(); if (inBomb() && gang.n >= 0) drawSeats(); });
+if (document.fonts) document.fonts.ready.then(fitTitle);
+// On a phone, the keyboard covers half the screen: shrink everything so the word stays in view
+let tallest = 0, wide = screen.width;
+function keyboard(){
+  const v = window.visualViewport; if (!v || v.scale > 1.05) return;
+  if (screen.width !== wide){ wide = screen.width; tallest = 0; }
+  tallest = Math.max(tallest, v.height);
+  const up = v.height < tallest * .78 && document.activeElement && document.activeElement.tagName === "INPUT";
+  document.body.classList.toggle("kb", !!up);
+  if (up && !$("play").hidden) requestAnimationFrame(() => { const over = $("sendWord").getBoundingClientRect().bottom + 10 - v.height; scrollTo(0, Math.max(0, scrollY + over)); });
+}
+if (window.visualViewport) visualViewport.addEventListener("resize", keyboard);
+keyboard();
 addEventListener("pagehide", () => conn && conn.close());
 
 $("name").value = store.get("name", ""); $("menuBee").innerHTML = $("bee").innerHTML;
